@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WHITE SPACE</title>
+  <style>
+    body {
+      margin: 0;
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: "Courier New", monospace;
+    }
+    canvas {
+      border: 2px solid #000;
+      image-rendering: pixelated;
+    }
+    #dialogue-box {
+      position: absolute;
+      bottom: 30px;
+      width: 540px;
+      background: #000;
+      color: #fff;
+      border: 3px solid #fff;
+      outline: 2px solid #000;
+      padding: 16px;
+      font-size: 18px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="600" height="450"></canvas>
+  <div id="dialogue-box"></div>
+
+  <script>
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+    const dialogueBox = document.getElementById("dialogue-box");
+
+    // Player state (Omori)
+    const player = { x: 290, y: 215, size: 20, speed: 3 };
+
+    // White Space Objects
+    const objects = [
+      { name: "Laptop", x: 280, y: 150, w: 28, h: 20, text: "A black laptop. The screen glows softly." },
+      { name: "Tissue Box", x: 330, y: 180, w: 18, h: 14, text: "A box of tissues for wiping away your sorrows." },
+      { name: "Sketchbook", x: 240, y: 200, w: 22, h: 16, text: "A sketchbook filled with strange drawings." },
+      { name: "Mewo", x: 220, y: 260, w: 24, h: 16, text: "MEWO: Meow? (Waiting for something to happen?)" },
+      { name: "White Door", x: 285, y: 60, w: 30, h: 45, text: "A faint shadow is cast by the door." }
+    ];
+
+    const keys = {};
+    let activeDialogue = null;
+
+    window.addEventListener("keydown", (e) => {
+      keys[e.key.toLowerCase()] = true;
+
+      // Interact with Z or Enter
+      if (e.key.toLowerCase() === "z" || e.key === "Enter") {
+        if (activeDialogue) {
+          activeDialogue = null;
+          dialogueBox.style.display = "none";
+        } else {
+          checkInteraction();
+        }
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      keys[e.key.toLowerCase()] = false;
+    });
+
+    function checkInteraction() {
+      for (const obj of objects) {
+        const dist = Math.hypot(player.x - obj.x, player.y - obj.y);
+        if (dist < 45) {
+          activeDialogue = obj.text;
+          dialogueBox.textContent = obj.text;
+          dialogueBox.style.display = "block";
+          break;
+        }
+      }
+    }
+
+    function update() {
+      if (activeDialogue) return; // Freeze movement while reading
+      if (keys["arrowup"] || keys["w"]) player.y -= player.speed;
+      if (keys["arrowdown"] || keys["s"]) player.y += player.speed;
+      if (keys["arrowleft"] || keys["a"]) player.x -= player.speed;
+      if (keys["arrowright"] || keys["d"]) player.x += player.speed;
+    }
+
+    function draw() {
+      // Clear White Space
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Draw hanging lightbulb cord from top
+      ctx.strokeStyle = "#000";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(300, 0);
+      ctx.lineTo(300, 35);
+      ctx.stroke();
+      ctx.fillStyle = "#000";
+      ctx.beginPath();
+      ctx.arc(300, 40, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Draw White Space Objects (sketchy black outlines)
+      objects.forEach((obj) => {
+        ctx.strokeStyle = "#000";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(obj.x, obj.y, obj.w, obj.h);
+        ctx.font = "11px Courier New";
+        ctx.fillText(obj.name, obj.x - 5, obj.y - 5);
+      });
+
+      // Draw Omori (simple monochromatic placeholder)
+      ctx.fillStyle = "#000";
+      ctx.fillRect(player.x, player.y, player.size, player.size);
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(player.x + 3, player.y + 2, 14, 8); // Face
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    loop();
+  </script>
+</body>
+</html>
+

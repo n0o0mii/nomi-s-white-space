@@ -1,0 +1,21 @@
+body {
+    color: red;
+}
+
+.escape-link {
+    display: block;
+    width: 200px;
+    height: 400px;
+    background-color: black;
+    bottom: 0;
+    right: 5%;
+    position: fixed; 
+}
+.spidey {
+    position: fixed;
+    bottom: 0;
+    right: 5%;
+    width: 200px;
+    height: 400px;
+    
+}
