@@ -1,6 +1,41 @@
 body {
-    color: red;
+    color: rgb(0, 0, 0);
 }
+
+h2 {
+    color: rgb(0, 0, 0);
+    font-family: "Press Start 2P", system-ui;
+
+    top: 48%;
+    left: 80%;
+    right: 30%;
+    bottom: 25%;
+    
+    position: fixed;
+    
+    font-size: 3rem;
+}
+
+h3 {
+    color: rgb(0, 0, 0);
+    font-family: "Press Start 2P", system-ui;
+
+    top: 48%;
+    left: 78%;
+    right: 30%;
+    bottom: 25%;
+    
+    position: fixed;
+    
+    font-size: 3rem;
+}
+
+.press-start-2p-regular {
+  font-family: "Press Start 2P", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
 
 .escape-link {
     display: block;
@@ -13,9 +48,33 @@ body {
 }
 .spidey {
     position: fixed;
-    bottom: 0;
+    top: 0px;
     right: 5%;
     width: 200px;
     height: 400px;
     
 }
+
+.spidey img {
+    width: 100%
+    
+}
+
+
+
+page-1 {
+    background-image: url('steven universe dreamscape bg/Rose_Buds_221.webp');
+    
+    
+
+}
+
+.retreat-link {
+    display: block;
+    width: 200px;
+    height: 400px;
+    background-color: black;
+    bottom: 0;
+    right: 5%;
+    position: fixed; 
+    }
