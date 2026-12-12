@@ -1,5 +1,17 @@
-body {
-    color: rgb(0, 0, 0);
+
+.dreamscape {
+    background-image: url("summer BG PNGs/summer 2/Summer2.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+
+body.fade-out {
+    opacity: 0;
+    transition: opacity 1s ease-out;
 }
 
 h2 {
@@ -20,14 +32,10 @@ h3 {
     color: rgb(0, 0, 0);
     font-family: "Press Start 2P", system-ui;
 
-    top: 48%;
-    left: 78%;
-    right: 30%;
-    bottom: 25%;
-    
+    top: 57%;
+    left: 82.8%;
     position: fixed;
-    
-    font-size: 3rem;
+    font-size: 2rem;
 }
 
 .press-start-2p-regular {
@@ -36,20 +44,37 @@ h3 {
   font-style: normal;
 }
 
-
+.retreat-link,
 .escape-link {
     display: block;
-    width: 200px;
-    height: 400px;
-    background-color: black;
+    width: 170px;
+    height: 300px;
+    border-radius: 10px;
     bottom: 0;
     right: 5%;
     position: fixed; 
+    transition: background-color 2s;
+}
+
+.escape-link {
+    background-color: black;
+}
+
+.retreat-link {
+    background-color: pink;
+ }
+
+.escape-link:hover {
+  background-color: pink;
+}
+
+.retreat-link:hover {
+  background-color: black;
 }
 .spidey {
     position: fixed;
-    top: 0px;
-    right: 5%;
+    top: 85%;
+    left: 5%;
     width: 200px;
     height: 400px;
     
@@ -62,19 +87,311 @@ h3 {
 
 
 
-page-1 {
-    background-image: url('steven universe dreamscape bg/Rose_Buds_221.webp');
+
+.chest1,
+.chest2,
+.chest3 {
+    image-rendering: pixelated;
+    position: fixed;
+    border-radius: 25px;
+    height: 190px;
+    width: 230px;
+    top: 59%;
     
+}
+
+.chest1 {
+    left: 30%;
+   animation: bounce 3s ease-in-out infinite;
+    
+}
+.chest2 {
+    left: 45%;
+    animation: bounce 2s ease infinite;
+}
+.chest3 {
+    left: 60%;
+     animation: bounce 4s ease infinite;
+}
+
+
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-30px);
+    }
+    100% {
+        transform: translateY(1);
+    }
+}
+
+@keyframes bounce {
+    70% { transform:translateY(0%); }
+    80% { transform:translateY(-15%); }
+    90% { transform:translateY(0%); }
+    95% { transform:translateY(-7%); }
+    97% { transform:translateY(0%); }
+    99% { transform:translateY(-3%); }
+    100% { transform:translateY(0); }
+}
+
+.whitespace {
+    background-image: none;
+    background-color: white;
+    min-height: 100vh;
+}
+
+.p1 {
+    position: fixed;
+    top: 50%;
+    left: 30%;
+    font-family: 'DJB The Generic', sans-serif;
+                                                                     
+    font-size: 1rem;
+    color: purple;
+    opacity: 0;
+    visibility: hidden;
+    
+    background-color: pink;
+    border-radius: 10px;
     
 
 }
 
-.retreat-link {
-    display: block;
-    width: 200px;
-    height: 400px;
+.chest-link1:hover .p1 {
+    display:block;
+    opacity: 1;
+    visibility: visible; 
+    padding: 20px;
+    transition: opacity 1s ease-in-out;
+}
+
+.p2 {
+    position: fixed;
+    top: 45%;
+    left: 44.5%;
+    font-family: 'DJB The Generic', sans-serif;
+                                                                     
+    font-size: 1rem;
+    color: purple;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease;
+    background-color: pink;
+    border-radius: 10px;
+    
+
+}
+
+.chest-link2:hover .p2 {
+    display:block;
+    opacity: 1;
+    visibility: visible; 
+    padding: 20px;
+    transition: opacity 1s ease-in-out;
+}
+
+.p3 {
+    position: fixed;
+    top: 50%;
+    left: 61%;
+    font-family: 'DJB The Generic', sans-serif;
+                                                                   
+    font-size: 1rem;
+    color: purple;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease;
+    background-color: pink;
+    border-radius: 10px;
+    
+
+}
+
+.chest-link3:hover .p3 {
+    display:block;
+    opacity: 1;
+    visibility: visible; 
+    padding: 20px;
+    transition: opacity 1s ease-in-out;
+}
+
+/* w audios page CSS!*/
+
+h4 {
+    font-size: 3rem;
+    text-align: center;
+    font-family: 'Pixelify Sans', sans-serif;
+}
+
+
+    
+.NostalgicAudiosPage {
+    background-image: url("images for nostalgic audios page!/w-audios background!.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+.AudioDiscContainer {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "content content"
+    "footer footer";
+  grid-template-columns: 1fr 20fr;
+  align-items: center; 
+  gap: 3px;
+  border-radius: 10px;
+  background-color: #ffcfd2;
+  padding: 5px;
+}
+.AudioDiscContainer div {
+  background-color: white;
+  padding: 10px;
+   display: flex;
+  flex-wrap: wrap;
+}
+.AudioDiscContainer div.header {
+  grid-area: header;
+  text-align: center;
+}
+
+
+.AudioDiscContainer div.content {
+  grid-area: content;
+
+}
+
+.AudioDiscContainer div.content img {
+  width: 160px;       
+  height: 160px;       
+  object-fit: contain; 
+   animation: float 3s ease-in-out infinite;
+  
+}
+
+
+.AudioDiscContainer div.footer {
+  grid-area: footer;
+  text-align: center; 
+  display:block
+}
+
+
+/* awesome media page CSS!*/
+
+.NostalgicMediaPage {
+    background-image: url("images for nostalgic media page!/pretty BG.jpg");
+    
+}
+
+.showsbox {
+    background-image: url("images for nostalgic photos page!/this is week 10 btw!! (3).png");
+    background-size: 100% 100%;;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.gamesbox {
+    background-image: url("images for nostalgic photos page!/this is week 10 btw!! (4).png");
+    background-size: 100% 100%;;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.moviebox {
+    background-image: url("images for nostalgic photos page!/movies BG.png");
+    background-size: 100% 100%;;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+h1 {
+    font-size: 4rem;
+    color: rgb(0, 0, 0);
+    font-family: 'Pixelify Sans', sans-serif;
+    text-align: center;
+    margin-top: 20px;
+}
+
+p1 {
+    font-size: 3rem;
+}
+
+p2 {
+    font-size: 3rem;
+}
+
+p3 {
+    font-size: 2.6rem;
+}
+
+
+
+.mediaFlexBox {
+  display: flex;
+  background-color: rgb(255, 157, 234);
+  height: 1000px;
+  border-radius: 20px;
+  margin-left: 10px;
+  margin-right: 10px;
+  overflow: auto;
+  
+  flex-wrap: wrap;
+  padding: 10px;
+}
+
+.mediaFlexBox div {
+  background-color: #ffee9a;
+  height: 750px;
+  border-radius: 20px;
+  width: 750px;
+  margin: 12px;
+  padding: 25px;
+  text-align: center;
+}
+
+
+/* silly photos page CSS!*/
+
+.NostalgicPhotosPage {
     background-color: black;
-    bottom: 0;
-    right: 5%;
+}
+
+canvas {
+  position: fixed;
+  top: 10%;
+  left: 28%;
+  
+}
+
+.back-button {
+    display: block;
+    color: pink;
+    background-color: rgb(250, 250, 165);
+    width: 150px;
+    height: 70px;
+    text-align: center;
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 1.25rem;
+    margin-top: 10px;
+    padding: 10px;
+                                                
+    border-radius: 10px;
+    bottom: 50;
+    right: 85%;
     position: fixed; 
-    }
+
+}
+
+
+
+  
+                                                
+
+
